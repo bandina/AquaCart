@@ -1,0 +1,30 @@
+{
+  "name": "AquaCart daily Instagram product",
+  "nodes": [
+    {
+      "parameters": {"rule":{"interval":[{"field":"cronExpression","expression":"0 9 * * *"}]}},
+      "id": "e52b4c46-ee26-44d3-93bd-a82a1eb54500",
+      "name": "Daily at 9 AM IST",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "method":"POST", "url":"http://publisher:8081/daily",
+        "authentication":"genericCredentialType", "genericAuthType":"httpHeaderAuth",
+        "options":{"timeout":600000}
+      },
+      "id": "55ed2edb-2966-4cb1-b69d-bcce103596bd",
+      "name": "Generate and publish daily product",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [260, 0]
+    }
+  ],
+  "connections": {
+    "Daily at 9 AM IST":{"main":[[{"node":"Generate and publish daily product","type":"main","index":0}]]}
+  },
+  "settings":{"timezone":"Asia/Kolkata","executionOrder":"v1","saveDataSuccessExecution":"all"},
+  "active":false
+}

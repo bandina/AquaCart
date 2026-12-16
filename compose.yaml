@@ -1,0 +1,36 @@
+services:
+  publisher:
+    build:
+      context: .
+      dockerfile: automation/Dockerfile
+    env_file: .env.local
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+  n8n:
+    image: n8nio/n8n:2.1.4
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      GENERIC_TIMEZONE: Asia/Kolkata
+      TZ: Asia/Kolkata
+      EXECUTIONS_DATA_SAVE_ON_SUCCESS: all
+    volumes:
+      - n8n_data:/home/node/.n8n
+    depends_on:
+      - publisher
+    restart: unless-stopped
+  waha:
+    image: devlikeapro/waha:latest
+    profiles: [whatsapp]
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      WAHA_API_KEY: ${WAHA_API_KEY:-}
+      WHATSAPP_DEFAULT_ENGINE: WEBJS
+    volumes:
+      - waha_sessions:/app/.sessions
+    restart: unless-stopped
+volumes:
+  n8n_data:
+  waha_sessions:
